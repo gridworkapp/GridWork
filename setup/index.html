@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  GridWork setup page. A person fills in the settings for a plugin (device IPs, tokens...) and
+  this page turns them into a QR code that the tablet app scans. Everything happens in the
+  browser: nothing typed here is ever sent anywhere. The page is built from the plugin's
+  manifest file (deskdash-plugin.json) by setup.js. No frameworks, no build step.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GridWork setup</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <h1 id="plugin-name">GridWork setup</h1>
+      <p id="plugin-version" class="muted" hidden></p>
+      <p id="plugin-desc" hidden></p>
+      <p id="plugin-deps" class="muted" hidden></p>
+    </header>
+
+    <p id="status" class="status" role="status">Loading...</p>
+
+    <p id="origin-banner" class="banner" role="note" hidden></p>
+
+    <div id="layout" class="layout" hidden>
+      <div class="left">
+        <ol id="steps" class="steps" hidden></ol>
+        <form id="form" autocomplete="off" novalidate></form>
+      </div>
+
+      <aside class="right">
+        <section class="card qr-card" aria-label="Setup code">
+          <h2>Setup code</h2>
+          <p id="summary" class="muted">0 settings in this code</p>
+          <p id="prefill-list" class="banner small" role="note" hidden></p>
+          <div class="qr-wrap">
+            <canvas id="qr" class="qr blurred" width="320" height="320" aria-label="Setup QR code"></canvas>
+            <div id="qr-cover" class="qr-cover">Hidden</div>
+          </div>
+          <p id="qr-note" class="muted"></p>
+          <p id="countdown" class="muted" aria-live="off" hidden></p>
+          <button id="hold" class="btn hold" type="button">Show code</button>
+          <p class="muted small">Tap Show code, then point the tablet's camera at it. It hides again after 30 seconds.</p>
+          <button id="clear-all" class="btn" type="button">Clear all</button>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="foot">
+      <p>Everything you type stays in this browser. The tablet reads it only when its camera scans the code.</p>
+      <p><a href="https://github.com/gridworkapp/GridWork#readme" rel="noopener noreferrer">GridWork on GitHub</a></p>
+    </footer>
+  </main>
+  <script src="vendor/qrcode-generator/qrcode.js"></script>
+  <script type="module" src="setup.js"></script>
+</body>
+</html>

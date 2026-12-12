@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "id": "gridwork.core",
+  "name": "Desk Dashboard",
+  "version": "1.0.0",
+  "description": "The built-in devices and accounts the dashboard talks to.",
+  "dependsOn": [],
+  "setup": [
+    {
+      "title": "Find your device addresses",
+      "text": "Open your router's device list to find the IP address of each device."
+    },
+    {
+      "title": "Nothing is sent anywhere",
+      "text": "Everything you type stays in your browser. It reaches the tablet only when the tablet's camera scans the code."
+    },
+    {
+      "title": "Blank means unchanged",
+      "text": "Any value you leave blank stays exactly as it is on the tablet."
+    }
+  ],
+  "sections": [
+    {
+      "id": "printer",
+      "title": "Printer",
+      "fields": [
+        {
+          "key": "PRINTER_IP",
+          "label": "Printer IP",
+          "kind": "ip",
+          "example": "192.168.1.50"
+        },
+        {
+          "key": "PRINTER_ACCESS_CODE",
+          "label": "Printer access code",
+          "kind": "text",
+          "secret": true,
+          "help": "On the printer's screen, in its network settings."
+        },
+        {
+          "key": "PRINTER_SERIAL",
+          "label": "Printer serial",
+          "kind": "text",
+          "secret": true,
+          "pattern": "[A-Za-z0-9]{1,32}",
+          "help": "Printer screen > Settings > Device, or the Bambu app."
+        }
+      ]
+    },
+    {
+      "id": "firetv",
+      "title": "Fire TV",
+      "fields": [
+        {
+          "key": "FIRETV_IP",
+          "label": "Fire TV IP",
+          "kind": "ip",
+          "help": "Fire TV Settings > My Fire TV > About > Network.",
+          "example": "192.168.1.60"
+        }
+      ]
+    },
+    {
+      "id": "pc",
+      "title": "PC",
+      "fields": [
+        {
+          "key": "PC_IP",
+          "label": "PC IP",
+          "kind": "ip",
+          "example": "192.168.1.70"
+        },
+        {
+          "key": "PC_MAC",
+          "label": "PC MAC address",
+          "kind": "mac",
+          "help": "For Wake-on-LAN. Running ipconfig /all on the PC shows it as Physical Address.",
+          "example": "AA:BB:CC:DD:EE:FF"
+        }
+      ]
+    },
+    {
+      "id": "pi",
+      "title": "Raspberry Pi",
+      "fields": [
+        {
+          "key": "PI_IP",
+          "label": "Pi IP",
+          "kind": "ip",
+          "example": "192.168.1.80"
+        },
+        {
+          "key": "PI_TOKEN",
+          "label": "Pi token (restarts)",
+          "kind": "text",
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "lights",
+      "title": "Lights",
+      "repeat": {
+        "max": 8,
+        "label": "Light {n}"
+      },
+      "fields": [
+        {
+          "key": "TUYA_LIGHT{n}_IP",
+          "label": "IP",
+          "kind": "ip",
+          "example": "192.168.1.90"
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts",
+      "fields": [
+        {
+          "key": "VOICEMONKEY_TOKEN",
+          "label": "Voice Monkey token",
+          "kind": "text",
+          "secret": true
+        },
+        {
+          "key": "SPOTIFY_CLIENT_ID",
+          "label": "Spotify client ID",
+          "kind": "text",
+          "secret": true,
+          "help": "From your Spotify developer dashboard app."
+        }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,153 @@
 # GridWork
+
+GridWork is an open plugin format plus a setup page for the GridWork dashboard tablet app.
+
+A plugin describes the settings it needs (device addresses, tokens, accounts) in one small JSON file, `deskdash-plugin.json`. The setup page reads that file, shows a friendly form, and turns what you typed into a QR code. The tablet scans the code and fills in its settings, so nobody has to type IP addresses on a tablet keyboard.
+
+License: MIT (see `LICENSE`). This covers the GridWork SDK only: the setup page, the manifest format and these docs.
+
+## How setup works
+
+1. Open the setup page (for the built-in settings: `https://gridworkapp.github.io/GridWork/setup/`).
+2. Fill in what you know. Anything you leave blank stays exactly as it is on the tablet.
+3. Tap **Show code**. The QR code stays hidden until you do, and hides again after 30 seconds (or tap **Hide code**).
+4. On the tablet open Settings > Connections > Setup code and point the camera at the code.
+5. The tablet shows a list of what will change. Check it, then press **Apply**.
+
+Nothing is sent anywhere. The page works out the code in your browser; the tablet reads it only when its camera scans it.
+
+## Add a setup link to your plugin's README
+
+Put a `deskdash-plugin.json` at the top of your repository, then link to:
+
+```
+https://gridworkapp.github.io/GridWork/setup/?plugin=owner/repo
+```
+
+Optionally add `&ref=<branch-or-tag>` (default `HEAD`). The page loads `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/deskdash-plugin.json` and builds its form from it.
+
+Values can be pre-filled from the link's hash (after the `#`), URL-encoded, for example `#PRINTER_IP=192.168.1.50`. Secret fields are never pre-filled, and keys the manifest does not list are ignored. Never put values in the query part of the link.
+
+## Manifest format (format 1)
+
+A manifest is one JSON object. Properties the page and tablet do not know are ignored, so newer manifests keep working on older readers (unless they raise `format`).
+
+### Top level
+
+| Property | Required | Meaning |
+| --- | --- | --- |
+| `format` | yes | Must be the whole number `1`. A higher number shows "Needs a newer setup page". |
+| `id` | yes | Permanent id such as `example.lights`: lowercase letters and digits, then one or more `.parts` (parts may contain `-`). Regex `^[a-z0-9]+(\.[a-z0-9-]+)+$`. |
+| `name` | yes | Name shown to people. |
+| `version` | yes | Version text, such as `1.0.0`. |
+| `description` | no | One line shown under the name. |
+| `dependsOn` | no | List of other plugin ids this one needs. Shown as "Also needs: ...". A plugin cannot depend on itself. |
+| `setup` | no | List of steps, each `{ "title": "...", "text": "..." }`. `text` is required, `title` is optional. Shown as a numbered list. |
+| `sections` | yes | At least one section. |
+
+### Sections
+
+| Property | Required | Meaning |
+| --- | --- | --- |
+| `id` | yes | Unique within the manifest. Lowercase letters, digits and `-`. |
+| `title` | yes | Card heading. |
+| `help` | no | A line of help under the heading. |
+| `fields` | yes | At least one field. |
+| `repeat` | no | `{ "max": 1-20, "label": "Light {n}" }`. Makes the section a list the person can grow ("Add another") up to `max` rows. The label must contain `{n}`. |
+
+### Fields
+
+| Property | Required | Meaning |
+| --- | --- | --- |
+| `key` | yes | Permanent saved-setting name: uppercase letters, digits and `_`, starting with a letter (`^[A-Z][A-Z0-9_]*$`). Unique across the manifest. |
+| `label` | yes | Label shown above the box. |
+| `kind` | yes | `ip`, `mac` or `text` (see below). |
+| `secret` | no | `true` hides the box like a password and never pre-fills it. Default `false`. |
+| `required` | no | `true` marks the field "(required)". Default `false`. |
+| `help` | no | A line of help under the box. |
+| `example` | no | A hint shown faintly inside the empty box. It is never used as a value. |
+| `pattern` | no | A regular expression the whole value must match, up to 100 characters, for example `[A-Za-z0-9]{1,32}`. It must compile, and it may not use backreferences (`\1`, `\k<`), lookaround (`(?=`, `(?!`, `(?<=`, `(?<!`) or a repeated group such as `(a+)+`; those are refused as "pattern is too complex" (the tablet applies the same rule). |
+
+In a `repeat` section every key must contain `{n}` exactly once (for example `LIGHT{n}_IP`), and it becomes `LIGHT1_IP`, `LIGHT2_IP`... In any other section `{n}` is not allowed.
+
+### What the page shows for other people's plugins
+
+- A plugin loaded with `?plugin=owner/repo` gets a permanent banner: the form comes from that repository, not from GridWork, and the values must only be shown to your tablet. Ids starting with `gridwork.` are refused for these plugins.
+- Boxes filled from the link (`#KEY=value`) are marked "Filled in from the link - check this" until edited, and are listed above the QR code. They still go into the code.
+
+### Kinds and what is accepted
+
+- `ip`: a home-network IPv4 address only. Four numbers 0 to 255 with no leading zeros, inside 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 or 169.254.0.0/16, and the last number is not 0 or 255. Reasons: "Not a valid IP address", "Must be a home-network address".
+- `mac`: six hex pairs separated by all `:` or all `-`. Saved as uppercase with colons. Reason: "Not a valid MAC address".
+- `text`: trimmed, at most 64 characters, no control characters, no spaces inside. Reasons: "Too long", "Has hidden characters", "Has spaces".
+- After the kind check, a `pattern` (if any) must match the whole value. Reason: "Not in the right format".
+- A blank value is left out of the code, and the tablet leaves that setting unchanged.
+
+Ids and keys are permanent. They are stored on tablets and inside codes people have scanned, so never rename them: add new ones instead.
+
+### Minimal example
+
+```json
+{
+  "format": 1,
+  "id": "example.garden",
+  "name": "Garden Sensors",
+  "version": "1.0.0",
+  "description": "Soil sensors for the garden screen.",
+  "dependsOn": [],
+  "setup": [
+    { "title": "Find the address", "text": "Look up the hub's IP address in your router's device list." }
+  ],
+  "sections": [
+    {
+      "id": "hub",
+      "title": "Hub",
+      "fields": [
+        { "key": "GARDEN_HUB_IP", "label": "Hub IP", "kind": "ip", "example": "192.168.1.40" },
+        { "key": "GARDEN_HUB_TOKEN", "label": "Hub token", "kind": "text", "secret": true }
+      ]
+    },
+    {
+      "id": "sensors",
+      "title": "Sensors",
+      "repeat": { "max": 4, "label": "Sensor {n}" },
+      "fields": [
+        { "key": "GARDEN_SENSOR{n}_MAC", "label": "MAC address", "kind": "mac", "example": "AA:BB:CC:DD:EE:FF" }
+      ]
+    }
+  ]
+}
+```
+
+## Setup code format (for implementers)
+
+```
+gridwork://setup?d=<data>
+```
+
+`data` is the base64url encoding (no `=` padding) of the raw DEFLATE (no zlib header) compression of this UTF-8 JSON:
+
+```json
+{"format":1,"plugins":[{"id":"example.garden","values":{"GARDEN_HUB_IP":"192.168.1.40"}}]}
+```
+
+- Browsers can produce it with `new CompressionStream('deflate-raw')`.
+- `values` holds only valid, non-blank values, keyed by the saved key (repeat keys use the real number, such as `GARDEN_SENSOR2_MAC`).
+- Readers ignore unknown properties and re-check every value with the rules above, so a code can never carry a value the tablet would not accept by hand.
+- The reader refuses codes over 8000 characters or over 4096 bytes once unpacked.
+
+## Privacy
+
+- Everything you type stays in your browser. The only request that leaves GitHub Pages is the manifest fetch from raw.githubusercontent.com when `?plugin` is used.
+- No cookies, no local storage, no analytics, no external fonts or scripts.
+- Values are never written back into the page address.
+- The QR code is only drawn while you have tapped **Show code** (30 seconds at most), and the code's text is never shown or copyable.
+- Leaving the page, or tapping **Clear all**, empties every box.
+
+## Self-tests
+
+Serve this folder with any static web server (for example `python -m http.server`) and open `/setup/test.html`. The last line reads `ALL PASS` when everything works.
+
+## Third-party code
+
+The QR drawing library in `setup/vendor/qrcode-generator` is MIT-licensed. See `setup/vendor/qrcode-generator/LICENSE` and `SOURCE.md` there.

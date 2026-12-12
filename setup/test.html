@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+  Self-tests for the GridWork setup page logic (core.js). Open this page through any local web
+  server (for example "python -m http.server" in the GridWork folder, then visit
+  /setup/test.html). Each test shows PASS or FAIL; the last line says ALL PASS or N FAILED.
+  Nothing here is part of the real setup page.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridWork setup self-tests</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Self-tests</h1>
+    <p id="summary" class="status">Running...</p>
+    <ul id="results"></ul>
+  </main>
+  <script type="module" src="test.js"></script>
+</body>
+</html>
