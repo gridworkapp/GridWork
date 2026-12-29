@@ -1,17 +1,45 @@
 # GridWork
 
-GridWork is an open plugin format plus a setup page for the GridWork dashboard tablet app.
+GridWork turns an Android tablet into a dashboard for your desk or wall. It starts almost empty: you pick what you want from a library of plugins, such as weather, to-dos, calendar, lights, music or a 3D printer.
 
-A plugin describes the settings it needs (device addresses, tokens, accounts) in one small JSON file, `deskdash-plugin.json`. The setup page reads that file, shows a friendly form, and turns what you typed into a QR code. The tablet scans the code and fills in its settings, so nobody has to type IP addresses on a tablet keyboard.
+- [Install it on your tablet](#install-it-on-your-tablet)
+- [Build a plugin](#build-a-plugin)
+- [Terms](#terms)
 
-License: MIT (see `LICENSE`). This covers the GridWork SDK only: the setup page, the manifest format and these docs.
+## Install it on your tablet
+
+You need an Android tablet with Android 10 or newer, held sideways, and Wi-Fi.
+
+1. On the tablet, open the [latest release](https://github.com/gridworkapp/GridWork/releases/latest) and tap **gridwork.apk**.
+2. Open the downloaded file. Android asks if your browser may install apps: allow it for this one time, then tap **Install**. Google Play Protect may say **App scan recommended**, because it does not know the app yet: tap **Scan app** and wait for the result.
+3. Open the app. **Choose your plugins** shows the library; pick a few and tap **Add plugins**.
+4. Press and hold the clock to open Settings. You unlock it with the tablet's own PIN or fingerprint, so set one in Android first.
+5. If you want it to be the tablet's Home screen, pick it under Android's **Default home app**.
+
+**Updates.** The app looks for a new version once a day and shows it in Settings. Nothing installs by itself: you tap **Update**, and Android asks you once more. If the app does not come back by itself afterwards, open it again. The first time, Android also asks to allow the app to install updates.
+
+**Is it the real one?** Only download it from this page. The app checks every update's signature, and refuses one that isn't from GridWork.
+
+**Plugins from other people** are marked "3rd-party". A plugin runs inside the app and can do what the app can do, so only approve ones you trust.
+
+Something not working? [Open an issue](https://github.com/gridworkapp/GridWork/issues). Don't post passwords, keys or home addresses there.
+
+## Build a plugin
+
+Start from the [plugin template](https://github.com/gridworkapp/gridwork-plugin-template). Publish it in your own GitHub repository, add the topic `gridwork-plugin`, and it can be found in the app's library. You can also install it right away by typing `owner/repo` in the library's search box.
+
+The rest of this page is about the setup page: a plugin describes the settings it needs (device addresses, tokens, accounts) in one small JSON file, `deskdash-plugin.json`. The setup page reads that file, shows a friendly form, and turns what you typed into a QR code. The tablet scans the code and fills in its settings, so nobody has to type IP addresses on a tablet keyboard.
+
+## Terms
+
+The app itself (`gridwork.apk`) is free to install and use, but it is **not** open source: see [APP-TERMS.md](APP-TERMS.md). The files in this repository (the setup page, the manifest format and these docs) are under the MIT license, see `LICENSE`.
 
 ## How setup works
 
 1. Open the setup page (for the built-in settings: `https://gridworkapp.github.io/GridWork/setup/`).
 2. Fill in what you know. Anything you leave blank stays exactly as it is on the tablet.
 3. Tap **Show code**. The QR code stays hidden until you do, and hides again after 30 seconds (or tap **Hide code**).
-4. On the tablet open Settings > Connections > Setup code and point the camera at the code.
+4. On the tablet open Settings > Setup & status > Setup code and point the camera at the code.
 5. The tablet shows a list of what will change. Check it, then press **Apply**.
 
 Nothing is sent anywhere. The page works out the code in your browser; the tablet reads it only when its camera scans it.
