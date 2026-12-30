@@ -3,6 +3,7 @@
 GridWork turns an Android tablet into a dashboard for your desk or wall. It starts almost empty: you pick what you want from a library of plugins, such as weather, to-dos, calendar, lights, music or a 3D printer.
 
 - [Install it on your tablet](#install-it-on-your-tablet)
+- [What's new](#whats-new)
 - [Build a plugin](#build-a-plugin)
 - [Terms](#terms)
 
@@ -13,16 +14,45 @@ You need an Android tablet with Android 10 or newer, held sideways, and Wi-Fi.
 1. On the tablet, open the [latest release](https://github.com/gridworkapp/GridWork/releases/latest) and tap **gridwork.apk**.
 2. Open the downloaded file. Android asks if your browser may install apps: allow it for this one time, then tap **Install**. Google Play Protect may say **App scan recommended**, because it does not know the app yet: tap **Scan app** and wait for the result.
 3. Open the app. **Choose your plugins** shows the library; pick a few and tap **Add plugins**.
-4. Press and hold the clock to open Settings. You unlock it with the tablet's own PIN or fingerprint, so set one in Android first.
+4. A short hands-on tour shows you around. Press and hold the clock to open Settings. You unlock it with the tablet's own PIN or fingerprint, so set one in Android first.
 5. If you want it to be the tablet's Home screen, pick it under Android's **Default home app**.
 
-**Updates.** The app looks for a new version once a day and shows it in Settings. Nothing installs by itself: you tap **Update**, and Android asks you once more. If the app does not come back by itself afterwards, open it again. The first time, Android also asks to allow the app to install updates.
+**Updates.** The app looks for a new version once a day and shows it in Settings. A new version never installs by itself: you tap **Update**, and Android asks you once more. GridWork's own plugins can update by themselves at night, if you switch that on in Settings › Updates. If the app does not come back by itself afterwards, open it again. The first time, Android also asks to allow the app to install updates.
 
 **Is it the real one?** Only download it from this page. The app checks every update's signature, and refuses one that isn't from GridWork.
 
 **Plugins from other people** are marked "3rd-party". A plugin runs inside the app and can do what the app can do, so only approve ones you trust.
 
 Something not working? [Open an issue](https://github.com/gridworkapp/GridWork/issues). Don't post passwords, keys or home addresses there.
+
+## What's new
+
+Plugins have their own list, on each [plugin's page](https://github.com/gridworkapp/gridwork-plugins).
+
+### 1.3 (December 29, 2026)
+
+- A hands-on tour shows you around on a new tablet. Take it again anytime in Settings › Setup & status › Tutorial.
+- The Tutorial page has a short list of tips.
+- GridWork's own plugins can update by themselves at night, three days after a release. Off until you switch it on.
+- Return to Home no longer interrupts an update.
+
+### 1.2.2 (December 29, 2026)
+
+- The same app as 1.2.1, with a new number to try the progress bar.
+
+### 1.2.1 (December 29, 2026)
+
+- Updates show a progress bar, for the app and for plugins.
+- Tapping Update a second time no longer stops an app update that is still installing.
+
+### 1.2 (December 29, 2026)
+
+- The dashboard shows when a newer GridWork or plugin is out.
+- Settings › Updates checks everything at once and updates all GridWork plugins with one tap.
+
+### 1.1 (December 29, 2026)
+
+- The first public version.
 
 ## Build a plugin
 
