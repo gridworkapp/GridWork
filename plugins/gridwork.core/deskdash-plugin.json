@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "gridwork.core",
-  "name": "Desk Dashboard",
+  "name": "GridWork",
   "version": "1.0.0",
   "description": "The built-in devices and accounts the dashboard talks to.",
   "dependsOn": [],
