@@ -29,6 +29,14 @@ Something not working? [Open an issue](https://github.com/gridworkapp/GridWork/i
 
 Plugins have their own list, on each [plugin's page](https://github.com/gridworkapp/gridwork-plugins).
 
+### 1.4 (December 30, 2026)
+
+- Plugins can do more: charts, saved data, alerts, sounds, Bluetooth and the microphone.
+- You choose what each community plugin may use. Alerts, sounds, Bluetooth and the microphone each have their own switch, off at first.
+- See what's new after each update, for the app and for plugins.
+- Safer phone links, backups and AI connections, after a full security check. Only use them on Wi-Fi you trust.
+- After restoring a backup on a new tablet, allow it on your Fire TV once more.
+
 ### 1.3 (December 29, 2026)
 
 - A hands-on tour shows you around on a new tablet. Take it again anytime in Settings › Setup & status › Tutorial.
