@@ -29,6 +29,17 @@ Something not working? [Open an issue](https://github.com/gridworkapp/GridWork/i
 
 Plugins have their own list, on each [plugin's page](https://github.com/gridworkapp/gridwork-plugins).
 
+### 1.5 (January 1, 2027)
+
+- Routines: one button in Quick routines can do several things in order. You give it a name and an icon, and a step that fails is named.
+- Buttons for timers count down on the button itself, with a clock ring or an hourglass.
+- Choose how many tabs stay in the tab bar. The grid button at the end opens the others.
+- When you add plugins, you can show only the ones you don't have yet.
+- Plugins can ring alarms and timers, also at night, while GridWork is running.
+- Numbers keep their width, so clocks and timers don't jump while they count.
+- Payday shows nothing until you save a pay schedule. If you already used it, your paydays stay.
+- The morning brief says snow instead of rain on snow days.
+
 ### 1.4 (December 30, 2026)
 
 - Plugins can do more: charts, saved data, alerts, sounds, Bluetooth and the microphone.
